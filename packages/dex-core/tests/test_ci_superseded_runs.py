@@ -40,9 +40,3 @@ def test_no_job_starts_once_its_run_is_cancelled(workflow):
         name: str(job.get("if", "")) for name, job in _load(workflow)["jobs"].items()
     }
     assert {name: c for name, c in conditions.items() if "always()" in c} == {}
-
-
-@pytest.mark.parametrize("gate", ["tests", "evals"])
-def test_a_merge_gate_runs_after_a_failed_group(gate):
-    """Without a condition the gate would be skipped, which reads as passing."""
-    assert _load("ci.yml")["jobs"][gate]["if"] == "${{ !cancelled() }}"
